@@ -26,9 +26,7 @@
 
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    box-sizing: border-box; margin: 0; padding: 0;
 }
 
 @keyframes float-down {
@@ -42,12 +40,10 @@
     to { transform: translateY(-10vh); opacity: 0 }
 }
 
-
-
 body {
     background-color: black;
     color: white;
-    font-family: "Barlow Condensed", monospace;
+    font-family: "Barlow Condensed", monospace; /* semi-condensed is what we use for the magazine */
 }
 
 #top-fade {
@@ -55,7 +51,7 @@ body {
     width: 100vw;
     height: 10vh;
     background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.33), transparent);
-    /* these are still opaque to clicks */
+    pointer-events: none;
 }
 
 #bottom-fade {
@@ -63,6 +59,7 @@ body {
     width: 100vw;
     height: 20vh;
     background-image: linear-gradient(to top, rgba(0, 0, 0, 0.33), transparent);
+    pointer-events: none;
 }
 
 #decal {
@@ -73,48 +70,32 @@ body {
     animation: float-down auto linear;
     animation-timeline: scroll(root);
     filter: drop-shadow(0 0 0.33rem white); /* would be better applied in the raster */
-}
-
-#cover {
-    position: fixed; top: 0; left: 0;
-    width: 66vw;
-    height: 100vh;
-    background-color: #222;
-    box-shadow: 0 0 1rem black;
-    z-index: -1;
-}
-
-#masthead {
-    position: fixed;
-    width: 80vw;
-    top: 40vh;
-    left: 10vw;
-    filter: drop-shadow(0 0 0.3rem white);
-    animation: float-away auto linear;
-    animation-timeline: scroll(root);
+    /* this should be replaced with a higher-quality image */
 }
 
 #content {
-    margin: 105vh 10vw 10vh 10vw;
+    margin: 10vh 10vw 10vh 10vw;
 }
 
 h4 {
     font-size: 1.6rem;
     scale: 1 1.4;
     letter-spacing: 0.16rem;
+    margin: 0 0 2rem 0;
 }
 
 h5 {
     font-size: 1.3rem;
     scale: 1 0.9;
     letter-spacing: 0.16rem;
+    margin: 0 0 2rem 0;
 }
 
 
 h6 {
     font-size: 1.2rem;
     letter-spacing: 0.2rem;
-    margin-top: 5vh;
+    margin: 2rem 0 1rem 0;
 }
 
 p {
@@ -146,21 +127,14 @@ a:hover {
   opacity: 33%;
 }
 
-
-
-
-
 /* to accomodate tiny screens and big fonts */
 @media (max-width: 32rem) {
-    #cover { width: 100vw }
     #decal { display: none }
-    #masthead { top: 10vh; position: absolute; animation: none }
     #content { margin-top: 33vh }
+    .page { width: 100% }
 }
 
 /* to keep things reasonable on fullscreen desktops */
 @media (min-width: 48rem) {
-    #masthead { width: 48rem; left: calc(50vw - 24rem) }
-    /* not sure if the max calc is necessary but it was causing problems on wides without */
     #content { width: 48rem; margin: calc(max(66vh, 66vw)) 0 10vh calc(50vw - 24rem)}
 }

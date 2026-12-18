@@ -1,0 +1,89 @@
+
+body {
+  background-color: #222;
+}
+
+p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+#page-navigation, #reader-navigation {
+  position: absolute;
+  width: 100%;
+  height: 4vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0 5vw;
+}
+
+#page-navigation {
+  top: 1vh;
+}
+
+#reader-navigation {
+  bottom: 1vh;
+  overflow: scroll;
+  gap: 1vw;
+}
+
+#reader {
+  width: 90vw;
+  height: 90vh;
+  margin: 5vh 5vw;
+  display: flex;
+  flex-direction: horizontal;
+  align-items: center;
+  overflow: scroll;
+  scroll-snap-type: x mandatory;
+}
+
+@keyframes open-page {
+    0% {
+      opacity: 0.1;
+    }
+    20% {
+      opacity: 1.0;
+    }
+    80% {
+      opacity: 1.0;
+    }
+    100% {
+      opacity: 0.1;
+    }
+}
+
+.spread {
+  display: flex;
+  flex-direction: horizontal;
+  margin: 0 2.5vw;
+  animation: open-page 1ms ease-in-out;
+  animation-timeline: view(x);
+  box-shadow: rgb(0 0 0 / 75%) 0 0 1.25vw;
+}
+
+.page {
+  height: calc(min(90vh, 90vw)); /* keep things from getting too wide on phones and narrow windows */
+  scroll-snap-align: center;
+}
+
+img {
+  width: auto;
+  height: 100%;
+}
+
+/* snap to spreads on wider desktop windows */
+/* maybe there's a way to check specifically if a window is wide enough for a full spread but idk it */
+/* this isn't actually a good breakpoint */
+@media (min-width: 48rem) {
+  .page { scroll-snap-align: none }
+  .spread { scroll-snap-align: center }
+}
+
+@media (max-width: 32rem) {
+  #reader { margin: 1vh 1vw; width: 98vw; height: 98vh }
+  /* they're 8.5x11 pages, so if the width is 98vw... */
+  .page { width: 100vw; height: auto }
+  img { width: 100%; height: auto }
+}

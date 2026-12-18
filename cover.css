@@ -1,0 +1,45 @@
+
+@keyframes float-down {
+    from { transform: translateY(0) }
+    to { transform: translateY(-20rem) }
+}
+
+@keyframes float-away {
+    from { }
+    33% { transform: translateY(-10vh); opacity: 0 }
+    to { transform: translateY(-10vh); opacity: 0 }
+}
+
+#cover {
+    position: fixed; top: 0; left: 0;
+    width: 66vw;
+    height: 100vh;
+    background-color: #222;
+    box-shadow: 0 0 1rem black;
+    z-index: -1;
+}
+
+#masthead {
+    position: fixed;
+    width: 80vw;
+    top: 40vh;
+    left: 10vw;
+    filter: drop-shadow(0 0 0.3rem white);
+    animation: float-away auto linear;
+    animation-timeline: scroll(root);
+}
+
+#content-spacer {
+  margin-bottom: 100vh;
+}
+
+/* to accomodate tiny screens and big fonts */
+@media (max-width: 32rem) {
+    #cover { width: 100vw }
+    #masthead { top: 10vh; position: absolute; animation: none }
+}
+
+/* to keep things reasonable on fullscreen desktops */
+@media (min-width: 48rem) {
+    #masthead { width: 48rem; left: calc(50vw - 24rem) }
+}
