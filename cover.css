@@ -33,10 +33,16 @@
   margin-bottom: 100vh;
 }
 
+#tagline {
+  margin-bottom: 4rem;
+}
+
 /* to accomodate tiny screens and big fonts */
 @media (max-width: 32rem) {
     #cover { width: 100vw }
-    #masthead { top: 10vh; position: absolute; animation: none }
+    #cover-spacer { display: none; }
+    #tagline { display: none; }
+    #minimast {display: none; }
 }
 
 /* to keep things reasonable on fullscreen desktops */
